@@ -1,0 +1,120 @@
+@import '../../styles/variables.scss';
+
+.case-card {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  position: relative;
+  overflow: hidden;
+  border: 1rpx solid $border-color;
+  transition: all $transition-base;
+  cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: $shadow-base;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-sm;
+  }
+  
+  &.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($bg-dark, 0.7);
+  z-index: 10;
+}
+
+.lock-icon {
+  font-size: 80rpx;
+}
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+}
+
+.case-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba($primary-color, 0.2), rgba($secondary-light, 0.2));
+  border-radius: $border-radius;
+  font-size: $font-size-2xl;
+}
+
+.case-badges {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.difficulty-badge {
+  font-size: $font-size-xs;
+  padding: 6rpx 14rpx;
+  border-radius: $border-radius-sm;
+  font-weight: 500;
+}
+
+.time-badge {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  padding: 6rpx 14rpx;
+  background: $bg-input;
+  border-radius: $border-radius-sm;
+}
+
+.case-name {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.case-desc {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  line-height: $line-height-relaxed;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: $spacing-base;
+}
+
+.case-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.case-rules {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}

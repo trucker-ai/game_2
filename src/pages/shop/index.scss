@@ -1,0 +1,292 @@
+@import '../../styles/variables.scss';
+
+.page-container {
+  min-height: 100vh;
+  background: $bg-dark;
+}
+
+.header {
+  background: linear-gradient(180deg, $secondary-color 0%, $bg-dark 100%);
+  padding: $spacing-xl $spacing-base;
+  padding-top: calc($spacing-xl + constant(safe-area-inset-top));
+  padding-top: calc($spacing-xl + env(safe-area-inset-top));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.page-title {
+  font-size: $font-size-xl;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.coins-display {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  background: rgba($warning-color, 0.15);
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius;
+}
+
+.coins-icon {
+  font-size: $font-size-lg;
+}
+
+.coins-count {
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $warning-color;
+}
+
+.content {
+  padding: $spacing-base;
+  height: calc(100vh - 160rpx);
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.section-subtitle {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  margin-bottom: $spacing-base;
+  display: block;
+}
+
+.items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.shop-item {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: $shadow-sm;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.item-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+  font-size: $font-size-2xl;
+}
+
+.item-name {
+  flex: 1;
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-primary;
+}
+
+.item-desc {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  display: none;
+}
+
+.item-price {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.price-icon {
+  font-size: $font-size-sm;
+}
+
+.price-value {
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $warning-color;
+}
+
+.earn-section {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+}
+
+.earn-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  padding: $spacing-base;
+  border-bottom: 1rpx solid $border-color;
+  cursor: pointer;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &:hover {
+    background: $bg-card-hover;
+  }
+  
+  &:active {
+    background: $bg-card-hover;
+  }
+}
+
+.earn-icon {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($success-color, 0.1);
+  border-radius: $border-radius;
+  font-size: $font-size-xl;
+}
+
+.earn-info {
+  flex: 1;
+}
+
+.earn-name {
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.earn-desc {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.earn-arrow {
+  font-size: $font-size-xl;
+  color: $text-muted;
+}
+
+.purchase-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.purchase-content {
+  width: 600rpx;
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+}
+
+.purchase-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  text-align: center;
+  margin-bottom: $spacing-lg;
+  display: block;
+}
+
+.purchase-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.purchase-icon {
+  font-size: $font-size-2xl;
+}
+
+.purchase-name {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.purchase-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-base;
+  background: $bg-input;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-lg;
+}
+
+.price-label {
+  font-size: $font-size-base;
+  color: $text-secondary;
+}
+
+.price-amount {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.purchase-buttons {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.cancel-btn {
+  flex: 1;
+  height: 80rpx;
+  background: $bg-input;
+  border-radius: $border-radius;
+  border: none;
+  font-size: $font-size-base;
+  color: $text-primary;
+  
+  &:active {
+    background: $bg-card-hover;
+  }
+}
+
+.confirm-btn {
+  flex: 1;
+  height: 80rpx;
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  border-radius: $border-radius;
+  border: none;
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $text-primary;
+  
+  &:active {
+    opacity: 0.8;
+  }
+}

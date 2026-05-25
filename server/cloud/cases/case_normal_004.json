@@ -1,0 +1,194 @@
+{
+  "id": "case_normal_004",
+  "name": "因果迷途",
+  "description": "动机和结果似乎被颠倒了...",
+  "scenario": "一名知名企业家被发现死于家中书房。现场没有强行闯入的痕迹，但所有证据都指向一个奇怪的方向——动机和结果似乎是相反的。",
+  "difficulty": "intermediate",
+  "rules": ["rule_reverse_causality"],
+  "estimatedMinutes": 18,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "死亡报告",
+      "type": "documentary",
+      "location": "法医",
+      "description": "受害者死于毒药，死亡时间约为晚上10点。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "茶杯",
+      "type": "physical",
+      "location": "书房",
+      "description": "书房桌上的茶杯里检测出毒药残留。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_liu"]
+    },
+    {
+      "id": "clue_003",
+      "name": "遗嘱",
+      "type": "documentary",
+      "location": "书房",
+      "description": "受害者当天下午修改了遗嘱，将大部分财产留给侄子赵十六。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_reverse_causality",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhao"]
+    },
+    {
+      "id": "clue_004",
+      "name": "争吵记录",
+      "type": "digital",
+      "location": "手机",
+      "description": "受害者女儿钱十七当天与父亲有过激烈争吵。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_reverse_causality",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_qian"]
+    },
+    {
+      "id": "clue_005",
+      "name": "购物记录",
+      "type": "digital",
+      "location": "电脑",
+      "description": "孙十八在网上购买了毒药。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_reverse_causality",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_sun"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhao",
+      "name": "赵十六",
+      "role": "suspect",
+      "alibi": "我下午来看望叔叔，他对我很好。",
+      "evidence": ["clue_003"],
+      "relationship": {
+        "npc_qian": "堂兄妹",
+        "npc_sun": "朋友"
+      },
+      "personality": "温和、有礼貌",
+      "isKiller": false
+    },
+    {
+      "id": "npc_qian",
+      "name": "钱十七",
+      "role": "suspect",
+      "alibi": "我和爸爸吵架是因为他要把财产给外人！",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_zhao": "堂兄妹",
+        "npc_sun": "闺蜜"
+      },
+      "personality": "任性、冲动",
+      "isKiller": false
+    },
+    {
+      "id": "npc_sun",
+      "name": "孙十八",
+      "role": "suspect",
+      "alibi": "我买毒药是想自杀...（小声）不是用来害人的。",
+      "evidence": ["clue_005"],
+      "relationship": {
+        "npc_zhao": "朋友",
+        "npc_qian": "闺蜜"
+      },
+      "personality": "内向、忧郁",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhao",
+        "name": "赵十六",
+        "role": "suspect",
+        "coreMemory": "叔叔对我很好",
+        "personality": "温和、有礼貌",
+        "speechStyle": "礼貌、得体",
+        "background": "受害者侄子，刚毕业大学生"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhao_1", "content": "叔叔说要给我一笔钱", "timestamp": 1},
+        {"id": "mem_zhao_2", "content": "我下午离开时他还好好的", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_qian",
+        "name": "钱十七",
+        "role": "suspect",
+        "coreMemory": "爸爸偏心侄子",
+        "personality": "任性、冲动",
+        "speechStyle": "直接、情绪化",
+        "background": "受害者女儿，在读研究生"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_qian_1", "content": "爸爸把财产都给了赵十六", "timestamp": 1},
+        {"id": "mem_qian_2", "content": "我很生气但没想要害他", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_sun",
+        "name": "孙十八",
+        "role": "suspect",
+        "coreMemory": "是我下的毒",
+        "personality": "内向、忧郁",
+        "speechStyle": "小声、犹豫",
+        "background": "钱十七的闺蜜，患有抑郁症"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_sun_1", "content": "钱十七让我帮忙教训她爸爸", "timestamp": 1},
+        {"id": "mem_sun_2", "content": "我只是想吓唬他，没想到会...", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "赵十六受益于遗嘱，但他说叔叔对他很好",
+    "钱十七争吵后父亲死亡，但她说没想要害他",
+    "孙十八买了毒药，但她说想自杀"
+  ],
+  
+  "conclusion": "反向因果规则导致动机指向相反方向。孙十八说买毒药是想自杀，但实际上她是因为钱十七的请求才买的。钱十七说争吵是因为财产，但实际上是她策划了这一切。"
+}

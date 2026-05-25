@@ -1,0 +1,193 @@
+{
+  "id": "case_normal_007",
+  "name": "金钱陷阱",
+  "description": "金钱线索指向错误的人...",
+  "scenario": "一名富商被发现死于豪宅中。所有与金钱相关的证据都指向某个人，但那个人似乎有完美的不在场证明。",
+  "difficulty": "primary",
+  "rules": ["rule_money_reverse"],
+  "estimatedMinutes": 14,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "死亡报告",
+      "type": "documentary",
+      "location": "法医",
+      "description": "受害者死于心脏病发作，死亡时间约为晚上9点。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "银行转账",
+      "type": "digital",
+      "location": "银行",
+      "description": "受害者账户在案发当天向赵二十四的账户转入了50万元。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_money_reverse",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhao"]
+    },
+    {
+      "id": "clue_003",
+      "name": "欠条",
+      "type": "documentary",
+      "location": "书房",
+      "description": "一张孙二十五签名的欠条，欠受害者100万元。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_money_reverse",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_sun"]
+    },
+    {
+      "id": "clue_004",
+      "name": "遗嘱",
+      "type": "documentary",
+      "location": "书房",
+      "description": "受害者的遗嘱显示将大部分财产留给侄子周二十六。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhou"]
+    },
+    {
+      "id": "clue_005",
+      "name": "药物",
+      "type": "physical",
+      "location": "卧室",
+      "description": "一瓶空的心脏病药物，标签上有指纹。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhou"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhao",
+      "name": "赵二十四",
+      "role": "suspect",
+      "alibi": "那笔钱是他欠我的货款，跟他的死没关系！",
+      "evidence": ["clue_002"],
+      "relationship": {
+        "npc_sun": "生意伙伴",
+        "npc_zhou": "亲戚"
+      },
+      "personality": "精明、商业头脑",
+      "isKiller": false
+    },
+    {
+      "id": "npc_sun",
+      "name": "孙二十五",
+      "role": "suspect",
+      "alibi": "我确实欠他钱，但我有不在场证明！",
+      "evidence": ["clue_003"],
+      "relationship": {
+        "npc_zhao": "生意伙伴",
+        "npc_zhou": "朋友"
+      },
+      "personality": "紧张、焦虑",
+      "isKiller": false
+    },
+    {
+      "id": "npc_zhou",
+      "name": "周二十六",
+      "role": "suspect",
+      "alibi": "我一直在照顾叔叔，怎么可能害他！",
+      "evidence": ["clue_004", "clue_005"],
+      "relationship": {
+        "npc_zhao": "亲戚",
+        "npc_sun": "朋友"
+      },
+      "personality": "温柔、体贴",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhao",
+        "name": "赵二十四",
+        "role": "suspect",
+        "coreMemory": "他欠我钱",
+        "personality": "精明、商业头脑",
+        "speechStyle": "直接、务实",
+        "background": "建材供应商"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhao_1", "content": "他欠我50万货款", "timestamp": 1},
+        {"id": "mem_zhao_2", "content": "他终于转账给我了", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_sun",
+        "name": "孙二十五",
+        "role": "suspect",
+        "coreMemory": "我欠他钱",
+        "personality": "紧张、焦虑",
+        "speechStyle": "结巴、不安",
+        "background": "房地产开发商"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_sun_1", "content": "我欠他100万", "timestamp": 1},
+        {"id": "mem_sun_2", "content": "我正在想办法还", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_zhou",
+        "name": "周二十六",
+        "role": "suspect",
+        "coreMemory": "我断了他的药",
+        "personality": "温柔、体贴",
+        "speechStyle": "温和、关切",
+        "background": "受害者侄子，住在豪宅照顾叔叔"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhou_1", "content": "我把他的药换成了安慰剂", "timestamp": 1},
+        {"id": "mem_zhou_2", "content": "这样他死后我就能继承遗产", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "赵二十四收到了钱，但他说那是货款",
+    "孙二十五欠钱，但有不在场证明",
+    "周二十六是受益人，但看起来很关心叔叔"
+  ],
+  
+  "conclusion": "金钱反向规则导致涉及金钱的线索指向无辜者。赵二十四收到的50万其实是受害者欠他的货款，孙二十五的欠条也是真实的债务关系。真正的凶手是周二十六，他断了叔叔的心脏病药物导致其死亡。"
+}

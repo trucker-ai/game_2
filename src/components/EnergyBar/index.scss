@@ -1,0 +1,53 @@
+@import '../../styles/variables.scss';
+
+.energy-bar {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-xs $spacing-sm;
+  background: $bg-card;
+  border-radius: $border-radius;
+}
+
+.energy-label {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.energy-hearts {
+  display: flex;
+  gap: 4rpx;
+}
+
+.heart {
+  font-size: $font-size-base;
+  color: #333;
+  transition: all $transition-fast;
+  
+  &.active {
+    color: $error-color;
+    text-shadow: 0 0 10rpx rgba($error-color, 0.5);
+  }
+}
+
+.energy-count {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+}
+
+.buy-btn {
+  margin-left: auto;
+  padding: 8rpx 16rpx;
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  border-radius: $border-radius-sm;
+  
+  text {
+    font-size: $font-size-xs;
+    color: $text-primary;
+    font-weight: 500;
+  }
+  
+  &:active {
+    opacity: 0.8;
+  }
+}

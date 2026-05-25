@@ -1,0 +1,192 @@
+{
+  "id": "case_normal_005",
+  "name": "幽灵证据",
+  "description": "只有凶手能看到的证据...",
+  "scenario": "一名作家被发现死于家中。现场有一件奇怪的证据——只有一名嫌疑人声称看到了它，其他人都说没见过。",
+  "difficulty": "advanced",
+  "rules": ["rule_evidence_ghost"],
+  "estimatedMinutes": 20,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "死亡现场",
+      "type": "physical",
+      "location": "书房",
+      "description": "受害者被发现死于书房，头部有钝器击打痕迹。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "神秘信件",
+      "type": "documentary",
+      "location": "书房",
+      "description": "一封匿名信，内容是威胁受害者的。只有周十九声称看到了这封信。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_evidence_ghost",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhou"]
+    },
+    {
+      "id": "clue_003",
+      "name": "笔记本电脑",
+      "type": "digital",
+      "location": "书房",
+      "description": "受害者的电脑上有未完成的小说，内容涉及一起谋杀案。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    },
+    {
+      "id": "clue_004",
+      "name": "财务纠纷",
+      "type": "documentary",
+      "location": "办公室",
+      "description": "受害者与出版社有财务纠纷，吴二十是出版社代表。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    },
+    {
+      "id": "clue_005",
+      "name": "照片",
+      "type": "physical",
+      "location": "卧室",
+      "description": "一张受害者与郑二十一的合影，两人看起来关系亲密。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zheng"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhou",
+      "name": "周十九",
+      "role": "suspect",
+      "alibi": "我看到了那封信！上面写着要杀他...（其他人都说没看到）",
+      "evidence": ["clue_002"],
+      "relationship": {
+        "npc_wu": "同事",
+        "npc_zheng": "朋友"
+      },
+      "personality": "偏执、多疑",
+      "isKiller": true
+    },
+    {
+      "id": "npc_wu",
+      "name": "吴二十",
+      "role": "suspect",
+      "alibi": "我来谈工作，没看到什么信件。",
+      "evidence": ["clue_003", "clue_004"],
+      "relationship": {
+        "npc_zhou": "同事",
+        "npc_zheng": "认识"
+      },
+      "personality": "精明、务实",
+      "isKiller": false
+    },
+    {
+      "id": "npc_zheng",
+      "name": "郑二十一",
+      "role": "suspect",
+      "alibi": "我是他的编辑，我们只是工作关系。",
+      "evidence": ["clue_005"],
+      "relationship": {
+        "npc_zhou": "朋友",
+        "npc_wu": "认识"
+      },
+      "personality": "优雅、神秘",
+      "isKiller": false
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhou",
+        "name": "周十九",
+        "role": "suspect",
+        "coreMemory": "我写了那封信并杀了他",
+        "personality": "偏执、多疑",
+        "speechStyle": "激动、夸张",
+        "background": "受害者的前经纪人，因佣金问题闹翻"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhou_1", "content": "我伪造了威胁信", "timestamp": 1},
+        {"id": "mem_zhou_2", "content": "只有我能看到这封信", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_wu",
+        "name": "吴二十",
+        "role": "suspect",
+        "coreMemory": "我只是来谈工作",
+        "personality": "精明、务实",
+        "speechStyle": "直接、专业",
+        "background": "出版社代表，负责受害者的新书"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wu_1", "content": "我们在讨论版税问题", "timestamp": 1},
+        {"id": "mem_wu_2", "content": "没看到什么威胁信", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_zheng",
+        "name": "郑二十一",
+        "role": "suspect",
+        "coreMemory": "我和他关系不一般",
+        "personality": "优雅、神秘",
+        "speechStyle": "温柔、含蓄",
+        "background": "受害者的编辑，也是他的秘密情人"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zheng_1", "content": "我们的关系不能公开", "timestamp": 1},
+        {"id": "mem_zheng_2", "content": "他说要结束这段关系", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "周十九说看到了威胁信，但其他人都没看到",
+    "吴二十说只是谈工作，但有财务纠纷",
+    "郑二十一说只是工作关系，但照片显示关系亲密"
+  ],
+  
+  "conclusion": "证据幽灵规则导致某条证据只有凶手才能看到。周十九声称看到了威胁信，但其他人都没看到——这是因为他自己伪造了这封信，只有他'能看到'这个不存在的证据。"
+}

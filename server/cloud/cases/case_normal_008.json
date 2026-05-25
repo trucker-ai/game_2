@@ -1,0 +1,194 @@
+{
+  "id": "case_normal_008",
+  "name": "双重污染",
+  "description": "两条规则同时生效，真相更加扑朔迷离...",
+  "scenario": "一起复杂的谋杀案，现场证据矛盾重重。似乎有两条规则同时在起作用——时间和身份都被扭曲了。",
+  "difficulty": "advanced",
+  "rules": ["rule_time_fold", "rule_identity_swap"],
+  "estimatedMinutes": 25,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "尸体发现",
+      "type": "physical",
+      "location": "公寓",
+      "description": "受害者被发现死于公寓卧室，死因为利器刺伤。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "监控记录",
+      "type": "digital",
+      "location": "公寓楼",
+      "description": "监控显示吴二十七在晚上7点进入公寓，7:30离开。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_time_fold",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    },
+    {
+      "id": "clue_003",
+      "name": "凶器",
+      "type": "physical",
+      "location": "现场",
+      "description": "一把带血的水果刀，上面有郑二十八的指纹。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_identity_swap",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zheng"]
+    },
+    {
+      "id": "clue_004",
+      "name": "通话记录",
+      "type": "digital",
+      "location": "运营商",
+      "description": "王二十九在晚上8点给受害者打了电话。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_time_fold",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wang"]
+    },
+    {
+      "id": "clue_005",
+      "name": "信件",
+      "type": "documentary",
+      "location": "书房",
+      "description": "一封受害者写给吴二十七的信，内容是关于一笔借款。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_wu",
+      "name": "吴二十七",
+      "role": "suspect",
+      "alibi": "我晚上7点离开的，不可能是我！",
+      "evidence": ["clue_002", "clue_005"],
+      "relationship": {
+        "npc_zheng": "室友",
+        "npc_wang": "朋友"
+      },
+      "personality": "冷静、理智",
+      "isKiller": false
+    },
+    {
+      "id": "npc_zheng",
+      "name": "郑二十八",
+      "role": "suspect",
+      "alibi": "那把刀是我的，但我没用来杀人！",
+      "evidence": ["clue_003"],
+      "relationship": {
+        "npc_wu": "室友",
+        "npc_wang": "同事"
+      },
+      "personality": "老实、憨厚",
+      "isKiller": false
+    },
+    {
+      "id": "npc_wang",
+      "name": "王二十九",
+      "role": "suspect",
+      "alibi": "我只是打了个电话，人不是我杀的！",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_wu": "朋友",
+        "npc_zheng": "同事"
+      },
+      "personality": "急躁、冲动",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_wu",
+        "name": "吴二十七",
+        "role": "suspect",
+        "coreMemory": "我是无辜的",
+        "personality": "冷静、理智",
+        "speechStyle": "沉稳、有条理",
+        "background": "受害者的朋友，有财务往来"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wu_1", "content": "我晚上8点离开的（实际时间反向）", "timestamp": 1},
+        {"id": "mem_wu_2", "content": "我欠他钱", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_zheng",
+        "name": "郑二十八",
+        "role": "suspect",
+        "coreMemory": "刀不是我用的",
+        "personality": "老实、憨厚",
+        "speechStyle": "朴实、真诚",
+        "background": "吴二十七的室友"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zheng_1", "content": "王二十九借过我的刀", "timestamp": 1},
+        {"id": "mem_zheng_2", "content": "他说要切水果", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_wang",
+        "name": "王二十九",
+        "role": "suspect",
+        "coreMemory": "是我杀的",
+        "personality": "急躁、冲动",
+        "speechStyle": "急促、易怒",
+        "background": "受害者的前同事，被开除"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wang_1", "content": "我晚上7点打电话确认他在家", "timestamp": 1},
+        {"id": "mem_wang_2", "content": "我用郑二十八的刀杀了他", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "监控显示吴二十七7点离开，但死亡时间是8点",
+    "凶器上有郑二十八的指纹，但他说没杀人",
+    "王二十九8点打电话，但电话记录显示是7点"
+  ],
+  
+  "conclusion": "双重污染：时间折叠导致时间线索反向，身份置换导致物证归属错误。吴二十七实际是8点离开（监控显示的7点是反向的），凶器上的指纹实际是王二十九的（被置换到郑二十八身上）。真正的凶手是王二十九。"
+}

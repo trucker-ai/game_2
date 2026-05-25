@@ -1,0 +1,16 @@
+manifest:
+  name: 逻辑病毒
+  appid: wx1234567890abcdef
+  description: AI推理微信小游戏
+  versionName: 1.0.0
+  versionCode: 1
+  transformPx: false
+
+app:
+  backgroundColor: '#0F0F1A'
+  backgroundColorTop: '#1E1B4B'
+  backgroundColorBottom: '#0F0F1A'
+  navigationBarBackgroundColor: '#0F0F1A'
+  navigationBarTextStyle: 'white'
+  navigationBarTitleText: '逻辑病毒'
+  backgroundTextStyle: 'dark'

@@ -1,0 +1,6 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import './index.scss';
+export default function SuspectCard({ suspect, selected, onClick, showEvidence = false }) {
+    return (_jsxs("div", { className: `suspect-card ${selected ? 'selected' : ''}`, onClick: onClick, children: [_jsxs("div", { className: "suspect-avatar", children: [_jsx("span", { className: "avatar-text", children: suspect.name.charAt(0) }), suspect.isKiller && _jsx("div", { className: "killer-badge", children: "\uD83D\uDC51" })] }), _jsxs("div", { className: "suspect-info", children: [_jsxs("div", { className: "suspect-header", children: [_jsx("span", { className: "suspect-name", children: suspect.name }), _jsx("span", { className: "suspect-role", children: suspect.role })] }), _jsx("span", { className: "suspect-alibi", children: suspect.alibi }), showEvidence && suspect.evidence.length > 0 && (_jsxs("span", { className: "suspect-evidence", children: ["\u5173\u8054\u8BC1\u636E: ", suspect.evidence.length, " \u6761"] })), suspect.personality && (_jsxs("span", { className: "suspect-personality", children: ["\u6027\u683C: ", suspect.personality] }))] })] }));
+}
+//# sourceMappingURL=index.js.map

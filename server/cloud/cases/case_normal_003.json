@@ -1,0 +1,191 @@
+{
+  "id": "case_normal_003",
+  "name": "沉默的真相",
+  "description": "嫌疑人总是欲言又止，真相藏在沉默之后...",
+  "scenario": "一家珠宝店发生盗窃案，保险柜被撬开，价值百万的珠宝不翼而飞。有三位嫌疑人，但他们的回答都很奇怪——总是沉默片刻后才说话。",
+  "difficulty": "intermediate",
+  "rules": ["rule_silence_law"],
+  "estimatedMinutes": 16,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "监控录像",
+      "type": "digital",
+      "location": "珠宝店",
+      "description": "监控显示凌晨2:00有一个人影进入珠宝店。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "撬锁工具",
+      "type": "physical",
+      "location": "现场",
+      "description": "现场发现一把专业撬锁工具，上面有指纹。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_shen"]
+    },
+    {
+      "id": "clue_003",
+      "name": "指纹鉴定",
+      "type": "documentary",
+      "location": "警局",
+      "description": "撬锁工具上的指纹属于沈十三。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_shen"]
+    },
+    {
+      "id": "clue_004",
+      "name": "通话记录",
+      "type": "digital",
+      "location": "运营商",
+      "description": "侯十四的手机在案发当晚与一个陌生号码有过多次通话。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_hou"]
+    },
+    {
+      "id": "clue_005",
+      "name": "财务记录",
+      "type": "documentary",
+      "location": "珠宝店",
+      "description": "吴十五最近有一笔大额债务需要偿还。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_shen",
+      "name": "沈十三",
+      "role": "suspect",
+      "alibi": "我...（沉默）...我那天晚上在家睡觉。",
+      "evidence": ["clue_002", "clue_003"],
+      "relationship": {
+        "npc_hou": "同事",
+        "npc_wu": "朋友"
+      },
+      "personality": "紧张、胆小",
+      "isKiller": false
+    },
+    {
+      "id": "npc_hou",
+      "name": "侯十四",
+      "role": "suspect",
+      "alibi": "我...（沉默）...我什么都不知道。",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_shen": "同事",
+        "npc_wu": "邻居"
+      },
+      "personality": "狡猾、谨慎",
+      "isKiller": true
+    },
+    {
+      "id": "npc_wu",
+      "name": "吴十五",
+      "role": "suspect",
+      "alibi": "我...（沉默）...我有不在场证明。",
+      "evidence": ["clue_005"],
+      "relationship": {
+        "npc_shen": "朋友",
+        "npc_hou": "邻居"
+      },
+      "personality": "老实、诚恳",
+      "isKiller": false
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_shen",
+        "name": "沈十三",
+        "role": "suspect",
+        "coreMemory": "我有撬锁工具但没偷东西",
+        "personality": "紧张、胆小",
+        "speechStyle": "结巴、犹豫",
+        "background": "珠宝店维修工，有犯罪前科"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_shen_1", "content": "侯十四借过我的撬锁工具", "timestamp": 1},
+        {"id": "mem_shen_2", "content": "他说只是修东西", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_hou",
+        "name": "侯十四",
+        "role": "suspect",
+        "coreMemory": "是我偷的珠宝",
+        "personality": "狡猾、谨慎",
+        "speechStyle": "缓慢、谨慎",
+        "background": "珠宝店保安，负责夜间巡逻"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_hou_1", "content": "我用沈十三的工具撬了保险柜", "timestamp": 1},
+        {"id": "mem_hou_2", "content": "我把珠宝藏在仓库里", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_wu",
+        "name": "吴十五",
+        "role": "suspect",
+        "coreMemory": "我没参与盗窃",
+        "personality": "老实、诚恳",
+        "speechStyle": "直接、坦白",
+        "background": "珠宝店会计，最近财务困难"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wu_1", "content": "我看到侯十四半夜离开", "timestamp": 1},
+        {"id": "mem_wu_2", "content": "他手里好像拿着东西", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "沈十三说在家睡觉，但撬锁工具上有他的指纹",
+    "侯十四说不知道，但通话记录显示他联系过陌生人",
+    "吴十五说有不在场证明，但有大额债务"
+  ],
+  
+  "conclusion": "沉默法则导致NPC在沉默10秒后会不自觉说出真话。侯十四在沉默后透露了关键信息——他知道珠宝藏在哪里，这只有凶手才知道。"
+}

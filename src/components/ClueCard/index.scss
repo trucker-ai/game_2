@@ -1,0 +1,94 @@
+@import '../../styles/variables.scss';
+
+.clue-card {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+  cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: $shadow-sm;
+  }
+  
+  &.selected {
+    border-color: $primary-light;
+    box-shadow: 0 0 20rpx rgba($primary-color, 0.3);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.clue-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.clue-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($primary-color, 0.1);
+  border-radius: $border-radius;
+  font-size: $font-size-xl;
+}
+
+.clue-type {
+  font-size: $font-size-xs;
+  color: $primary-light;
+  padding: 4rpx 12rpx;
+  background: rgba($primary-color, 0.15);
+  border-radius: $border-radius-sm;
+}
+
+.polluted-badge {
+  font-size: $font-size-xs;
+  color: $warning-color;
+  padding: 4rpx 12rpx;
+  background: rgba($warning-color, 0.15);
+  border-radius: $border-radius-sm;
+  margin-left: auto;
+}
+
+.clue-name {
+  font-size: $font-size-base;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.clue-desc {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  line-height: $line-height-relaxed;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: $spacing-sm;
+}
+
+.clue-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clue-location {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.clue-relations {
+  font-size: $font-size-xs;
+  color: $info-color;
+}

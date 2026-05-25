@@ -1,0 +1,201 @@
+{
+  "id": "case_normal_001",
+  "name": "镜像迷局",
+  "description": "一桩珠宝失窃案，嫌疑人的证词似乎在重复你的话...",
+  "scenario": "博物馆的稀世珠宝在深夜被盗。监控显示只有三个人在闭馆后留在馆内。当你询问他们时，他们的回答似乎有些奇怪——总是重复你问过的问题。",
+  "difficulty": "intermediate",
+  "rules": ["rule_mirror_testimony"],
+  "estimatedMinutes": 15,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "监控录像",
+      "type": "digital",
+      "location": "监控室",
+      "description": "监控显示珠宝在凌晨1:30被偷走，画面中只能看到一个黑影。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "指纹证据",
+      "type": "physical",
+      "location": "展柜",
+      "description": "珠宝展柜上发现了赵六的指纹。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhao"]
+    },
+    {
+      "id": "clue_003",
+      "name": "脚印",
+      "type": "physical",
+      "location": "现场",
+      "description": "现场发现一双42码的鞋印，方向朝向出口。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_004",
+      "name": "保安日志",
+      "type": "documentary",
+      "location": "保安室",
+      "description": "孙七的巡逻日志显示他在凌晨1:20检查过珠宝展区。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_sun"]
+    },
+    {
+      "id": "clue_005",
+      "name": "工具包",
+      "type": "physical",
+      "location": "杂物间",
+      "description": "发现一个被丢弃的工具包，里面有撬锁工具和手套。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_006",
+      "name": "通话记录",
+      "type": "digital",
+      "location": "前台",
+      "description": "周八的手机在凌晨1:15有一个不明来电。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhou"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhao",
+      "name": "赵六",
+      "role": "suspect",
+      "alibi": "我一直在办公室整理文件，根本没去过展区。",
+      "evidence": ["clue_002"],
+      "relationship": {
+        "npc_sun": "同事",
+        "npc_zhou": "同事"
+      },
+      "personality": "急躁、容易激动",
+      "isKiller": false
+    },
+    {
+      "id": "npc_sun",
+      "name": "孙七",
+      "role": "suspect",
+      "alibi": "我按照巡逻路线正常巡逻，没发现异常。",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_zhao": "同事",
+        "npc_zhou": "同事"
+      },
+      "personality": "沉稳、话少",
+      "isKiller": false
+    },
+    {
+      "id": "npc_zhou",
+      "name": "周八",
+      "role": "suspect",
+      "alibi": "我在值班室休息，那个电话是骚扰电话。",
+      "evidence": ["clue_006"],
+      "relationship": {
+        "npc_zhao": "同事",
+        "npc_sun": "同事"
+      },
+      "personality": "狡猾、善于伪装",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhao",
+        "name": "赵六",
+        "role": "suspect",
+        "coreMemory": "我没偷珠宝",
+        "personality": "急躁、容易激动",
+        "speechStyle": "急促、辩解",
+        "background": "博物馆管理员，工作3年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhao_1", "content": "我晚上一直在办公室", "timestamp": 1},
+        {"id": "mem_zhao_2", "content": "我可能之前碰过展柜", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_sun",
+        "name": "孙七",
+        "role": "suspect",
+        "coreMemory": "我正常巡逻",
+        "personality": "沉稳、话少",
+        "speechStyle": "简短、沉默",
+        "background": "保安队长，工作5年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_sun_1", "content": "1:20检查时珠宝还在", "timestamp": 1},
+        {"id": "mem_sun_2", "content": "周八行为有点奇怪", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_zhou",
+        "name": "周八",
+        "role": "suspect",
+        "coreMemory": "我是小偷，我在1:30偷了珠宝",
+        "personality": "狡猾、善于伪装",
+        "speechStyle": "圆滑、回避",
+        "background": "博物馆实习生，工作1个月"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhou_1", "content": "我用撬锁工具打开了展柜", "timestamp": 1},
+        {"id": "mem_zhou_2", "content": "那个电话是同伙打的", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "赵六说没去过展区，但展柜上有他的指纹",
+    "孙七说正常巡逻，但监控只看到一个黑影",
+    "周八说电话是骚扰电话，但时间正好在案发前"
+  ],
+  
+  "conclusion": "镜像证词规则导致NPC会重复你的问题。当你问'是不是你偷的？'时，他们会顺着你的思路回答。只有真凶周八在被追问时，其镜像回答中暴露了矛盾——他重复了你假设的作案时间，而这个时间只有凶手才知道。"
+}

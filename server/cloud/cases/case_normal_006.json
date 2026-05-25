@@ -1,0 +1,233 @@
+{
+  "id": "case_normal_006",
+  "name": "镜面世界",
+  "description": "一切都是相反的...",
+  "scenario": "一起银行抢劫案，所有证据都指向一个方向，但真相似乎完全相反。目击者的证词、监控录像、物证——一切都像是被镜像翻转了。",
+  "difficulty": "advanced",
+  "rules": ["rule_logic_mirror"],
+  "estimatedMinutes": 22,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "监控录像",
+      "type": "digital",
+      "location": "银行",
+      "description": "监控显示劫匪从正门进入，抢走了现金后从后门逃离。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_logic_mirror",
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "目击者证词",
+      "type": "testimonial",
+      "location": "银行",
+      "description": "目击者说劫匪是一个身高约180cm的男性，穿着黑色外套。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_logic_mirror",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhang"]
+    },
+    {
+      "id": "clue_003",
+      "name": "指纹",
+      "type": "physical",
+      "location": "柜台",
+      "description": "柜台玻璃上发现了王二十二的指纹。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_logic_mirror",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wang"]
+    },
+    {
+      "id": "clue_004",
+      "name": "逃跑车辆",
+      "type": "physical",
+      "location": "银行门口",
+      "description": "一辆银色轿车被遗弃在银行门口，车内有抢劫用的面具。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_logic_mirror",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_li"]
+    },
+    {
+      "id": "clue_005",
+      "name": "通话记录",
+      "type": "digital",
+      "location": "运营商",
+      "description": "陈二十三在案发时间与一个陌生号码有过通话。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_logic_mirror",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_chen"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhang",
+      "name": "张二十二",
+      "role": "suspect",
+      "alibi": "我是银行职员，当时正在上班。",
+      "evidence": ["clue_002"],
+      "relationship": {
+        "npc_wang": "同事",
+        "npc_li": "朋友"
+      },
+      "personality": "冷静、专业",
+      "isKiller": true
+    },
+    {
+      "id": "npc_wang",
+      "name": "王二十二",
+      "role": "suspect",
+      "alibi": "我是来办理业务的顾客，不是劫匪！",
+      "evidence": ["clue_003"],
+      "relationship": {
+        "npc_zhang": "同事",
+        "npc_chen": "朋友"
+      },
+      "personality": "紧张、激动",
+      "isKiller": false
+    },
+    {
+      "id": "npc_li",
+      "name": "李二十三",
+      "role": "suspect",
+      "alibi": "那辆车不是我的！有人栽赃！",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_zhang": "朋友",
+        "npc_chen": "邻居"
+      },
+      "personality": "愤怒、委屈",
+      "isKiller": false
+    },
+    {
+      "id": "npc_chen",
+      "name": "陈二十三",
+      "role": "suspect",
+      "alibi": "那个电话是推销电话！",
+      "evidence": ["clue_005"],
+      "relationship": {
+        "npc_wang": "朋友",
+        "npc_li": "邻居"
+      },
+      "personality": "随和、无辜",
+      "isKiller": false
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhang",
+        "name": "张二十二",
+        "role": "suspect",
+        "coreMemory": "我是劫匪，我策划了这一切",
+        "personality": "冷静、专业",
+        "speechStyle": "沉稳、自信",
+        "background": "银行出纳员，工作3年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhang_1", "content": "我从后门进入，从前门离开", "timestamp": 1},
+        {"id": "mem_zhang_2", "content": "我栽赃给其他人", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_wang",
+        "name": "王二十二",
+        "role": "suspect",
+        "coreMemory": "我是无辜的",
+        "personality": "紧张、激动",
+        "speechStyle": "急促、辩解",
+        "background": "普通顾客，来办理存款"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wang_1", "content": "我只是个普通顾客", "timestamp": 1},
+        {"id": "mem_wang_2", "content": "有人陷害我", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_li",
+        "name": "李二十三",
+        "role": "suspect",
+        "coreMemory": "我的车被偷了",
+        "personality": "愤怒、委屈",
+        "speechStyle": "激动、不满",
+        "background": "停车场管理员"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_li_1", "content": "我的车被偷了", "timestamp": 1},
+        {"id": "mem_li_2", "content": "劫匪用我的车逃跑", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_chen",
+        "name": "陈二十三",
+        "role": "suspect",
+        "coreMemory": "我什么都不知道",
+        "personality": "随和、无辜",
+        "speechStyle": "温和、配合",
+        "background": "附近商店店主"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_chen_1", "content": "那天确实有个陌生电话", "timestamp": 1},
+        {"id": "mem_chen_2", "content": "我不认识打电话的人", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "监控显示劫匪从正门进后门出，但所有证据都指向无辜的人",
+    "目击者描述的劫匪特征与嫌疑人都不符",
+    "物证似乎是故意留下的"
+  ],
+  
+  "conclusion": "逻辑镜规则导致真相与表象完全相反。监控显示的方向是反的——劫匪实际是从后门进入前门离开。所有指向其他人的证据都是劫匪故意留下的。真正的劫匪是银行职员张二十二。"
+}

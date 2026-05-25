@@ -1,0 +1,269 @@
+@import '../../styles/variables.scss';
+
+.page-container {
+  min-height: 100vh;
+  background: $bg-dark;
+}
+
+.header {
+  background: linear-gradient(180deg, $secondary-color 0%, $bg-dark 100%);
+  padding: $spacing-xl $spacing-base;
+  padding-top: calc($spacing-xl + constant(safe-area-inset-top));
+  padding-top: calc($spacing-xl + env(safe-area-inset-top));
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  margin-bottom: $spacing-lg;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, $primary-color, $secondary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.username {
+  font-size: $font-size-xl;
+  font-weight: 600;
+  color: $text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.level {
+  font-size: $font-size-sm;
+  color: $primary-light;
+}
+
+.coins-badge {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  background: rgba($warning-color, 0.15);
+  padding: $spacing-xs $spacing-base;
+  border-radius: $border-radius;
+}
+
+.coins-icon {
+  font-size: $font-size-lg;
+}
+
+.coins-count {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $warning-color;
+}
+
+.stats-row {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.stat-card {
+  flex: 1;
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: $primary-light;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.stat-label {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.content {
+  padding: $spacing-base;
+  padding-bottom: 120rpx;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-base;
+  display: block;
+}
+
+.menu-list {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  padding: $spacing-base;
+  border-bottom: 1rpx solid $border-color;
+  cursor: pointer;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &:hover {
+    background: $bg-card-hover;
+  }
+  
+  &:active {
+    background: $bg-card-hover;
+  }
+}
+
+.menu-icon {
+  font-size: $font-size-xl;
+}
+
+.menu-name {
+  flex: 1;
+  font-size: $font-size-base;
+  color: $text-primary;
+}
+
+.menu-badge {
+  background: $error-color;
+  padding: 4rpx 12rpx;
+  border-radius: $border-radius-sm;
+  
+  text {
+    font-size: $font-size-xs;
+    color: $text-primary;
+    font-weight: 600;
+  }
+}
+
+.menu-arrow {
+  font-size: $font-size-xl;
+  color: $text-muted;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.achievement-item {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  text-align: center;
+  
+  &.locked {
+    opacity: 0.4;
+  }
+}
+
+.achievement-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.achievement-name {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+}
+
+.recent-cases {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  padding: $spacing-base;
+}
+
+.case-icon {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($success-color, 0.15);
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+}
+
+.case-info {
+  flex: 1;
+}
+
+.case-name {
+  font-size: $font-size-base;
+  color: $text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.case-time {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.case-result {
+  font-size: $font-size-xs;
+  color: $success-color;
+  font-weight: 500;
+}
+
+.about-box {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+}
+
+.about-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.about-version {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.about-desc {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  line-height: $line-height-relaxed;
+}

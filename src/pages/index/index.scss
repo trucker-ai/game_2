@@ -1,0 +1,138 @@
+@import '../../styles/variables.scss';
+
+.page-container {
+  min-height: 100vh;
+  background: $bg-dark;
+}
+
+.header {
+  background: linear-gradient(180deg, $secondary-color 0%, $bg-dark 100%);
+  padding: $spacing-lg $spacing-base $spacing-xl;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.logo {
+  font-size: 64rpx;
+}
+
+.title-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: 700;
+  color: $text-primary;
+  background: linear-gradient(135deg, $primary-light, $success-color);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.case-list {
+  padding: $spacing-base;
+  padding-bottom: 120rpx;
+  height: calc(100vh - 200rpx);
+}
+
+.section-header {
+  margin-bottom: $spacing-lg;
+}
+
+.section-title {
+  font-size: $font-size-xl;
+  font-weight: 600;
+  color: $text-primary;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.section-subtitle {
+  font-size: $font-size-sm;
+  color: $text-muted;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400rpx;
+}
+
+.loading-text {
+  font-size: $font-size-base;
+  color: $text-muted;
+}
+
+.case-grid {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-base;
+}
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $bg-card;
+  border-top: 1rpx solid $border-color;
+  display: flex;
+  justify-content: space-around;
+  padding: $spacing-sm $spacing-base;
+  padding-bottom: calc($spacing-sm + constant(safe-area-inset-bottom));
+  padding-bottom: calc($spacing-sm + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  opacity: 0.5;
+  transition: all $transition-fast;
+  cursor: pointer;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+  
+  &.active {
+    opacity: 1;
+  }
+  
+  span:first-child {
+    font-size: $font-size-xl;
+  }
+  
+  span:last-child {
+    font-size: $font-size-xs;
+    color: $text-secondary;
+  }
+  
+  &.active span:last-child {
+    color: $primary-light;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}

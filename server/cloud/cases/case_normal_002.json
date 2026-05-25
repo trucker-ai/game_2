@@ -1,0 +1,213 @@
+{
+  "id": "case_normal_002",
+  "name": "身份错位",
+  "description": "一场离奇的车祸，受害者和嫌疑人的身份似乎被颠倒了...",
+  "scenario": "雨夜发生了一起肇事逃逸案。目击者声称看到一辆红色轿车撞人后逃逸。但当你调查时，发现所有证据都指向一个奇怪的方向——似乎有人在故意混淆身份。",
+  "difficulty": "intermediate",
+  "rules": ["rule_identity_swap"],
+  "estimatedMinutes": 18,
+  "tutorial": false,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "事故现场照片",
+      "type": "digital",
+      "location": "现场",
+      "description": "现场发现一具男性尸体，身上有多处撞击伤。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "监控截图",
+      "type": "digital",
+      "location": "路口",
+      "description": "监控拍到一辆红色轿车闯红灯并撞倒行人。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_003",
+      "name": "车辆信息",
+      "type": "documentary",
+      "location": "车管所",
+      "description": "红色轿车登记在吴九名下。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_identity_swap",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    },
+    {
+      "id": "clue_004",
+      "name": "目击者证词",
+      "type": "testimonial",
+      "location": "医院",
+      "description": "目击者陈十说他看到'一个穿蓝色外套的人开车撞了人'。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_chen"]
+    },
+    {
+      "id": "clue_005",
+      "name": "外套",
+      "type": "physical",
+      "location": "吴九家",
+      "description": "在吴九家中发现一件蓝色外套，上面有血迹。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_identity_swap",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wu"]
+    },
+    {
+      "id": "clue_006",
+      "name": "手机通话",
+      "type": "digital",
+      "location": "运营商",
+      "description": "郑十一的手机在案发时与吴九有过通话。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zheng", "npc_wu"]
+    },
+    {
+      "id": "clue_007",
+      "name": "医院记录",
+      "type": "documentary",
+      "location": "医院",
+      "description": "郑十一在案发当晚因手部受伤前往医院治疗。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zheng"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_wu",
+      "name": "吴九",
+      "role": "suspect",
+      "alibi": "我那天晚上一直在家里，车钥匙丢了。",
+      "evidence": ["clue_003", "clue_005"],
+      "relationship": {
+        "npc_chen": "邻居",
+        "npc_zheng": "朋友"
+      },
+      "personality": "老实、胆小",
+      "isKiller": false
+    },
+    {
+      "id": "npc_chen",
+      "name": "陈十",
+      "role": "suspect",
+      "alibi": "我只是路过，看到了事故发生。",
+      "evidence": ["clue_004"],
+      "relationship": {
+        "npc_wu": "邻居",
+        "npc_zheng": "认识"
+      },
+      "personality": "热心、爱管闲事",
+      "isKiller": false
+    },
+    {
+      "id": "npc_zheng",
+      "name": "郑十一",
+      "role": "suspect",
+      "alibi": "我在家看电视，手是做饭时切伤的。",
+      "evidence": ["clue_006", "clue_007"],
+      "relationship": {
+        "npc_wu": "朋友",
+        "npc_chen": "认识"
+      },
+      "personality": "嚣张、冲动",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_wu",
+        "name": "吴九",
+        "role": "suspect",
+        "coreMemory": "车不是我开的",
+        "personality": "老实、胆小",
+        "speechStyle": "紧张、结巴",
+        "background": "公司职员，有红色轿车"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wu_1", "content": "我把车借给了郑十一", "timestamp": 1},
+        {"id": "mem_wu_2", "content": "他说会小心开", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_chen",
+        "name": "陈十",
+        "role": "suspect",
+        "coreMemory": "我看到了事故",
+        "personality": "热心、爱管闲事",
+        "speechStyle": "详细、啰嗦",
+        "background": "退休教师，住在附近"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_chen_1", "content": "我看到一个穿蓝衣服的人开车", "timestamp": 1},
+        {"id": "mem_chen_2", "content": "车是红色的", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_zheng",
+        "name": "郑十一",
+        "role": "suspect",
+        "coreMemory": "是我开的车撞了人",
+        "personality": "嚣张、冲动",
+        "speechStyle": "强硬、挑衅",
+        "background": "无业游民，经常借吴九的车"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zheng_1", "content": "我借了吴九的车", "timestamp": 1},
+        {"id": "mem_zheng_2", "content": "撞人后我把手弄伤伪装", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "吴九说车钥匙丢了，但车确实是他的",
+    "陈十说看到穿蓝衣服的人开车，吴九家有带血的蓝外套",
+    "郑十一说手是切伤的，但受伤时间和案发时间吻合"
+  ],
+  
+  "conclusion": "身份置换规则导致受害者与嫌疑人的证据被互换。吴九家的带血外套实际上是郑十一的，车辆信息登记在吴九名下但实际使用者是郑十一。所有指向吴九的证据其实都应该指向郑十一。"
+}

@@ -1,0 +1,294 @@
+@import './variables.scss';
+
+page {
+  background-color: $bg-dark;
+  color: $text-primary;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  min-height: 100vh;
+}
+
+.container {
+  padding: $spacing-base;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.card {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-base;
+  margin-bottom: $spacing-base;
+  box-shadow: $shadow-base;
+  border: 1rpx solid $border-color;
+}
+
+.card-title {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.card-subtitle {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin-bottom: $spacing-base;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: 500;
+  transition: all $transition-fast;
+  border: none;
+  cursor: pointer;
+  
+  &:hover {
+    transform: scale(1.02);
+  }
+  
+  &-primary {
+    background: linear-gradient(135deg, $primary-color, $primary-light);
+    color: $text-primary;
+    
+    &:active {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+  }
+  
+  &-secondary {
+    background: $bg-input;
+    color: $text-primary;
+    border: 1rpx solid $border-color;
+    
+    &:active {
+      background: $bg-card-hover;
+    }
+  }
+  
+  &-ghost {
+    background: transparent;
+    color: $text-secondary;
+    
+    &:active {
+      color: $text-primary;
+    }
+  }
+}
+
+.text-primary {
+  color: $text-primary;
+}
+
+.text-secondary {
+  color: $text-secondary;
+}
+
+.text-muted {
+  color: $text-muted;
+}
+
+.text-success {
+  color: $success-color;
+}
+
+.text-warning {
+  color: $warning-color;
+}
+
+.text-error {
+  color: $error-color;
+}
+
+.text-info {
+  color: $info-color;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.gap-xs {
+  gap: $spacing-xs;
+}
+
+.gap-sm {
+  gap: $spacing-sm;
+}
+
+.gap-base {
+  gap: $spacing-base;
+}
+
+.mt-xs {
+  margin-top: $spacing-xs;
+}
+
+.mt-sm {
+  margin-top: $spacing-sm;
+}
+
+.mt-base {
+  margin-top: $spacing-base;
+}
+
+.mt-lg {
+  margin-top: $spacing-lg;
+}
+
+.mb-xs {
+  margin-bottom: $spacing-xs;
+}
+
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-base {
+  margin-bottom: $spacing-base;
+}
+
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, $primary-light, $success-color);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-container {
+  min-height: 100vh;
+  background: $bg-dark;
+  color: $text-primary;
+  font-family: $font-family-base;
+}
+
+.page-container .content {
+  padding: $spacing-base;
+  padding-bottom: 160rpx;
+  max-height: calc(100vh - 200rpx);
+  overflow-y: auto;
+}
+
+.page-container .header {
+  background: linear-gradient(180deg, $secondary-color 0%, $bg-dark 100%);
+  padding: $spacing-lg $spacing-base;
+  padding-top: calc($spacing-lg + constant(safe-area-inset-top));
+  padding-top: calc($spacing-lg + env(safe-area-inset-top));
+}
+
+.page-container .footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-base;
+  padding-bottom: calc($spacing-base + constant(safe-area-inset-bottom));
+  padding-bottom: calc($spacing-base + env(safe-area-inset-bottom));
+  background: $bg-card;
+  border-top: 1rpx solid $border-color;
+  display: flex;
+  gap: $spacing-base;
+}
+
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: $spacing-base $spacing-lg;
+  border-radius: $border-radius-lg;
+  font-size: $font-size-base;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.clickable {
+  cursor: pointer;
+  transition: transform $transition-fast;
+  
+  &:hover {
+    transform: scale(1.02);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}

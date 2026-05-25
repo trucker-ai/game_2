@@ -1,0 +1,197 @@
+{
+  "id": "case_tutorial_001",
+  "name": "逻辑异变",
+  "description": "一场看似普通的办公室谋杀案，却隐藏着被扭曲的时间真相",
+  "scenario": "科技公司CEO李明被发现死于办公室内。案发当晚公司正在加班，有三位员工留在公司。所有证据都指向同一个人，但时间线似乎有些不对劲...",
+  "difficulty": "tutorial",
+  "rules": ["rule_time_fold"],
+  "estimatedMinutes": 8,
+  "tutorial": true,
+  "anchorClues": ["clue_001"],
+  
+  "evidence": [
+    {
+      "id": "clue_001",
+      "name": "死亡时间报告",
+      "type": "documentary",
+      "location": "法医办公室",
+      "description": "根据法医鉴定，受害者死亡时间大约在晚上9点左右。",
+      "isPolluted": false,
+      "anchorPoint": true,
+      "relatedNPCIds": []
+    },
+    {
+      "id": "clue_002",
+      "name": "保安监控记录",
+      "type": "digital",
+      "location": "保安室",
+      "description": "监控显示张三在晚上8:30进入办公室，8:45离开。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_time_fold",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_zhang"]
+    },
+    {
+      "id": "clue_003",
+      "name": "门禁记录",
+      "type": "digital",
+      "location": "前台",
+      "description": "李四的门禁卡记录显示他在晚上9:15离开公司。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_time_fold",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_li"]
+    },
+    {
+      "id": "clue_004",
+      "name": "咖啡杯指纹",
+      "type": "physical",
+      "location": "案发现场",
+      "description": "办公室内发现一个带有王五指纹的咖啡杯，上面有残留的安眠药。",
+      "isPolluted": false,
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wang"]
+    },
+    {
+      "id": "clue_005",
+      "name": "员工证词记录",
+      "type": "testimonial",
+      "location": "会议室",
+      "description": "王五说他在晚上7:30给李明送了一杯咖啡，之后就一直在自己工位工作。",
+      "isPolluted": true,
+      "pollutedRuleId": "rule_time_fold",
+      "anchorPoint": false,
+      "relatedNPCIds": ["npc_wang"]
+    }
+  ],
+  
+  "suspects": [
+    {
+      "id": "npc_zhang",
+      "name": "张三",
+      "role": "suspect",
+      "alibi": "我晚上8点就下班了，根本不在公司。",
+      "evidence": ["clue_002"],
+      "relationship": {
+        "npc_li": "同事",
+        "npc_wang": "同事",
+        "victim": "上司"
+      },
+      "personality": "冷静、善于辩解",
+      "isKiller": false
+    },
+    {
+      "id": "npc_li",
+      "name": "李四",
+      "role": "suspect",
+      "alibi": "我一直在加班，9点多才离开。",
+      "evidence": ["clue_003"],
+      "relationship": {
+        "npc_zhang": "同事",
+        "npc_wang": "同事",
+        "victim": "上司"
+      },
+      "personality": "老实、不善言辞",
+      "isKiller": false
+    },
+    {
+      "id": "npc_wang",
+      "name": "王五",
+      "role": "suspect",
+      "alibi": "我7点半给李总送了咖啡，之后一直在工作。",
+      "evidence": ["clue_004", "clue_005"],
+      "relationship": {
+        "npc_zhang": "同事",
+        "npc_li": "同事",
+        "victim": "上司"
+      },
+      "personality": "机灵、善于观察",
+      "isKiller": true
+    }
+  ],
+  
+  "npcs": [
+    {
+      "layer1": {
+        "id": "npc_zhang",
+        "name": "张三",
+        "role": "suspect",
+        "coreMemory": "我8点下班离开",
+        "personality": "冷静、善于辩解",
+        "speechStyle": "简洁、直接",
+        "background": "技术部主管，在公司工作5年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_zhang_1", "content": "我晚上8点离开公司", "timestamp": 1},
+        {"id": "mem_zhang_2", "content": "我和李明关系一般", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_li",
+        "name": "李四",
+        "role": "suspect",
+        "coreMemory": "我9点多才离开",
+        "personality": "老实、不善言辞",
+        "speechStyle": "缓慢、犹豫",
+        "background": "财务部员工，在公司工作2年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_li_1", "content": "我一直在财务部加班", "timestamp": 1},
+        {"id": "mem_li_2", "content": "我看到王五送咖啡给李总", "timestamp": 2}
+      ]
+    },
+    {
+      "layer1": {
+        "id": "npc_wang",
+        "name": "王五",
+        "role": "suspect",
+        "coreMemory": "我是凶手，我在咖啡里下了药",
+        "personality": "机灵、善于观察",
+        "speechStyle": "流利、自信",
+        "background": "总裁秘书，在公司工作1年"
+      },
+      "layer2": {
+        "responseVariants": {},
+        "cache": {}
+      },
+      "layer3": {
+        "pollutedBehaviors": {},
+        "silenceThreshold": 10,
+        "currentBehavior": "normal"
+      },
+      "memories": [
+        {"id": "mem_wang_1", "content": "我在咖啡里放了安眠药", "timestamp": 1},
+        {"id": "mem_wang_2", "content": "我是在8:30送的咖啡", "timestamp": 2}
+      ]
+    }
+  ],
+  
+  "entryPoints": ["investigation", "interrogation", "surveillance"],
+  
+  "contradictions": [
+    "监控显示张三8:30进入办公室，但他说8点就下班了",
+    "王五说7:30送咖啡，但死亡时间是9点，药效没那么快",
+    "李四说9点多才离开，但门禁记录显示9:15离开"
+  ],
+  
+  "conclusion": "时间折叠规则导致所有时间线索反向。王五实际上是在8:30送的咖啡（他说的7:30是反向的），受害者在9点死亡正好符合药效时间。张三的监控记录显示8:30进入实际上是8:30离开。王五是凶手。"
+}
